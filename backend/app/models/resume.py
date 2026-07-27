@@ -1,7 +1,9 @@
 from pydantic import BaseModel
+#  for data validation
 from typing import List
 
-# this is a model -> any resume in system should have these attributes/data types
+
+# template for what resume looks like inside Python
 # so every Resume object can follow this structure
 class Resume(BaseModel):
     name: str

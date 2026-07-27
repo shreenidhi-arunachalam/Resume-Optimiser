@@ -1,26 +1,51 @@
 from fastapi import FastAPI, UploadFile, File
+import shutil
+
+from app.services.pdfManager import extract_text_from_pdf
+from app.parsers.resumeParser import parse_resume_text
 
 app = FastAPI()
 
-@app.get("/") # returns message to check if API is running
-def home():
-    return{"message:" "Resume Optimizer API is running!"}
 
-@app.post("/resume/upload")
-# recieves resume file from user
-# POST used to send data to create/update resource
-async def upload_resume(file: UploadFile = File(...)):
-    return{
-        "filename": file.filename,
-        "message": "Resume uploaded"
+@app.get("/") # health check to see if it is running
+def home():
+    return {
+        "message": "Resume Optimizer API is running!"
     }
 
-#Uvicorn = web server
-# uvicorn app.main:app --reload -> opens port 8000 on computer, waits for HTTP requests
-# imports app = FASTAPI
-# When it recieves GET, it asks API which it should run, since it finds app.get endpoint it runs home function
-# get returns python dictionary with message 
-# Uvicorn converts this into HTTP request, sends to browser
+
+@app.post("/resume/upload")
+async def upload_resume(file: UploadFile = File(...)):
+    
+    # saves uploaded PDF
+    temp_file = f"temp_{file.filename}"
+
+    with open(temp_file, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+     # reads pdf into plain text
+    text = extract_text_from_pdf(temp_file)
+     
+    # parses text into Resume object
+    resume = parse_resume_text(text)
+
+   # returns as JSON
+    return resume
 
 
-
+# Uvicorn = web server
+# uvicorn app.main:app --reload
+#
+# User uploads a PDF
+# ↓
+# FastAPI receives the UploadFile
+# ↓
+# Save PDF temporarily
+# ↓
+# pdfService extracts the text
+# ↓
+# resumeParser converts the text into a Resume object
+# ↓
+# FastAPI converts the Resume object into JSON
+# ↓
+# JSON is returned to the frontend
