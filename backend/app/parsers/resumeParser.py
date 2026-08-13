@@ -26,7 +26,7 @@ def extract_email(text: str):
     return "Unknown"
 
 
-# find a section, return only content inside
+
 def extract_section(text: str, section_name: str):
 
     lines = text.splitlines()
