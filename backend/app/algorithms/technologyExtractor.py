@@ -1,4 +1,5 @@
-from models.resume import Resume
+from app.models.resume import Resume
+import re
 
 # list of technologies for optimiser to recognise
 KNOWN_TECHNOLOGIES = [
@@ -42,7 +43,10 @@ def extract_technologies(resume: Resume):
 
     for technology in KNOWN_TECHNOLOGIES:
       # find technologies in chunk of text, add to list and return it
-        if technology.lower() in resume_text:
+        pattern = r"\b" + re.escape(technology.lower()) + r"\b"
+
+        
+        if re.search(pattern, resume_text):
             detected_technologies.add(technology)
     
 

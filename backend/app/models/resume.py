@@ -1,5 +1,4 @@
 from pydantic import BaseModel
-#  for data validation
 from typing import List
 
 
@@ -13,4 +12,5 @@ class Resume(BaseModel):
     experience: List[str]
     projects: List[str]
     certifications: List[str]
+    
 

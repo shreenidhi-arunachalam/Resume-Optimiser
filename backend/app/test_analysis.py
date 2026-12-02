@@ -1,6 +1,6 @@
-from models.resume import Resume
-from models.job_description import JobDescription
-from services.analysisEngine import analyze_resume
+from app.models.resume import Resume
+from app.models.job_description import JobDescription
+from app.services.analysisEngine import analyze_resume
 
 
 resume = Resume(

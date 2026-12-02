@@ -12,6 +12,5 @@ def extract_text_from_pdf(file_path: str):
 
             if page_text:
                 text += page_text + "\n"
-
-        
+  
         return text

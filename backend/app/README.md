@@ -17,8 +17,6 @@ Currently under development
 - React
 - TypeScript
 - PostgreSQL
-- SQLAlchemy
-- Docker
 
 ## Planned Features
 

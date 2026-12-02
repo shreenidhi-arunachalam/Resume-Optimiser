@@ -1,39 +1,46 @@
-from models.resume import Resume # using resume object 
-from models.job_description import JobDescription # using jobdescription object
+from app.models.resume import Resume
+from app.models.job_description import JobDescription
 
 
-def calculate_skill_match( # takes in Resume and job description objects 
-# calculates if job description required skills and resume ones match and gives score
-    resume: Resume,
-    job: JobDescription
-):
-    resumeSkills = set( 
-        # converts into lowercase
+def calculate_skill_match(resume: Resume, job: JobDescription):
+
+   
+    resumeSkills = set(
+        skill.lower() for skill in resume.skills
+    )
+
     
-        skill.lower()   # converts resume skills into set for avoiding duplicates/fast searching
-        for skill in resume.skills
+    requiredSkills = set(
+        skill.lower() for skill in job.requiredSkills
     )
 
-    requiredSkills = set( # converts required skills into set for fast searching 
-        skill.lower()
-        for skill in job.requiredSkills
+    matchedRequired = resumeSkills.intersection(requiredSkills)
+    missingRequired = requiredSkills - resumeSkills
+
+   
+    preferredSkills = set(
+        skill.lower() for skill in job.preferredSkills
     )
 
-    matchedSkills = resumeSkills.intersection(
-        requiredSkills # finds which skill exists in both sets
-    )
-    
-    # calcs score
-    # Job requires: Python, Git, SQL
-    # You have Python, Git -> 2 matched
-    # 2/3 * 100 = 66.67%
+    matchedPreferred = resumeSkills.intersection(preferredSkills)
+    missingPreferred = preferredSkills - resumeSkills
+
+   
     if len(requiredSkills) == 0:
         score = 0
     else:
-        score = (len(matchedSkills) / len(requiredSkills)) * 100
-        
-    # returns matched skills and score
+        score = (len(matchedRequired) / len(requiredSkills)) * 100
+
     return {
-        "matched_skills": list(matchedSkills),
+        "required": {
+            "matched_skills": sorted(matchedRequired),
+            "missing_skills": sorted(missingRequired)
+        },
+
+        "preferred": {
+            "matched_skills": sorted(matchedPreferred),
+            "missing_skills": sorted(missingPreferred)
+        },
+
         "score": score
     }

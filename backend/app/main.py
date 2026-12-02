@@ -1,8 +1,10 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Form
 import shutil
 
 from app.services.pdfManager import extract_text_from_pdf
 from app.parsers.resumeParser import parse_resume_text
+from app.parsers.jobParser import parse_job_description
+from app.services.analysisEngine import analyze_resume
 
 app = FastAPI()
 
@@ -32,6 +34,31 @@ async def upload_resume(file: UploadFile = File(...)):
    # returns as JSON
     return resume
 
+@app.post("/resume/analyze")
+async def analyze_uploaded_resume(
+    file: UploadFile = File(...),
+    job_description: str = Form(...)
+):
+
+    # Save uploaded resume temporarily
+    temp_file = f"temp_{file.filename}"
+
+    with open(temp_file, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    # Extract resume text
+    resume_text = extract_text_from_pdf(temp_file)
+
+    # Parse resume
+    resume = parse_resume_text(resume_text)
+
+    # Parse job description
+    job = parse_job_description(job_description)
+
+    # Analyse resume against job
+    result = analyze_resume(resume, job)
+
+    return result
 
 # Uvicorn = web server
 # uvicorn app.main:app --reload
