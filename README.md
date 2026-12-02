@@ -34,15 +34,15 @@ I'm using the following technologies:
 Resume-Optimiser/
 ├── backend/
 │   ├── app/
-│   │   ├── algorithms/    # Skill matching and gap detection
-│   │   ├── models/        # Resume and job description models
-│   │   ├── parsers/       # Resume and job description parsing
-│   │   ├── services/      # PDF extraction and analysis
-│   │   └── main.py        # FastAPI application
+│   │   ├── algorithms/    
+│   │   ├── models/       
+│   │   ├── parsers/       
+│   │   ├── services/      
+│   │   └── main.py        
 │   └── requirements.txt
 │
 └── frontend/
-    └── src/               # React application
+    └── src/              
 ```
 
 ## What's working so far?
