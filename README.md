@@ -1,10 +1,6 @@
 # Resume Optimiser
 
-Finding a job is already hard enough. Tailoring your resume for every application can make it even more time-consuming.
-
-I started building Resume Optimiser to make that process a little easier. The idea is to help job seekers understand how well their resume aligns with a particular job description, identify skills they might be missing, and see where they could improve before applying.
-
-The project is currently a work in progress, with a focus on building the core resume analysis functionality first.
+Finding a job is already hard enough. Tailoring your resume for every application can make it even more time-consuming, as I have personally experienced being a university student and job-seeker. I started building Resume Optimiser to make that process a little easier. The idea is to help job seekers understand how well their resume aligns with a particular job description, identify skills they might be missing, and see where they could improve before applying.The project is currently a work in progress, with a focus on building the core resume analysis functionality first.
 
 ## What does it do?
 
@@ -53,7 +49,7 @@ Resume-Optimiser/
 
 The backend currently supports uploading a PDF resume, extracting and parsing its contents, and analysing it against a supplied job description.
 
-The analysis returns a match score, matched skills, missing skills, detected technologies and identified skill gaps. I've also been testing the analysis logic with sample inputs.
+The analysis returns a match score, matched skills, missing skills, detected technologies and identified skill gaps. I've also been testing the analysis logic with sample inputs. 
 
 A basic React interface is being developed to make these features accessible without needing to interact directly with the API.
 
@@ -63,10 +59,9 @@ The longer-term goal is to turn this into a simple, practical tool that helps pe
 
 Some features I'd like to explore next include:
 
-- Providing more useful suggestions for improving resume content.
-- Using AI to help tailor resume bullet points to a job description.
-- Improving the accuracy of resume and skill extraction.
-- Allowing users to download an updated version of their resume.
-- Supporting additional resume formats.
+- Providing more useful suggestions for improving resume content
+- Improving the accuracy of resume and skill extraction
+- Allowing users to download an updated version of their resume
+- Supporting additional resume formats
 
-This is an ongoing personal project, and I'm building it incrementally while learning more about backend development, API design and frontend integration.
+This is an ongoing personal project, and I'm building it while learning more about backend development, API design and frontend integration.
