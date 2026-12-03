@@ -1,4 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, Form
+from fastapi.middleware.cors import CORSMiddleware
 import shutil
 
 from app.services.pdfManager import extract_text_from_pdf
@@ -7,6 +8,14 @@ from app.parsers.jobParser import parse_job_description
 from app.services.analysisEngine import analyze_resume
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/") # health check to see if it is running

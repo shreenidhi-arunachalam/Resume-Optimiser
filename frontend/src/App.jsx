@@ -11,7 +11,7 @@ function App() {
 
   async function analyseResume() {
     if (!file || !jobDescription.trim()) {
-      setError('Please upload a resume and enter a job description.')
+      setError('Please upload your resume and paste the job description before continuing.')
       return
     }
 
@@ -35,7 +35,7 @@ function App() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.detail || 'Analysis failed.')
+        throw new Error(data.detail || 'We could not complete the analysis. Please try again.')
       }
 
       setResult(data)
@@ -43,7 +43,7 @@ function App() {
       setError(
         typeof err.message === 'string'
           ? err.message
-          : 'Could not connect to the backend.'
+          : 'Could not connect to the backend. Please check that it is running.'
       )
     } finally {
       setLoading(false)
@@ -52,30 +52,59 @@ function App() {
 
   return (
     <div className="app">
+
+      {/* Navigation */}
       <header className="navbar">
-        <div className="brand">
-          <span className="brand-icon">R</span>
-          Resume<span>Optimiser</span>
-        </div>
-        <span className="nav-label">Resume analysis tool</span>
+        <a className="brand" href="/">
+          Resume Optimiser<span></span>
+        </a>
+
+        <span className="nav-label">
+        </span>
       </header>
 
       <main className="container">
+
+        {/* Introduction */}
         <section className="hero">
-          <span className="eyebrow">YOUR CAREER, OPTIMISED</span>
-          <h1>Make your resume work <span>smarter.</span></h1>
-          <p>
-            Compare your resume against a job description and discover
-            where your skills stand.
+          <p className="eyebrow">MAKING JOB APPLICATIONS A LITTLE EASIER</p>
+
+          <h1>
+            Finding a job is hard enough. Your resume shouldn't make it harder.
+          </h1>
+
+          <p className="hero-description">
+            Tailoring your resume for every application can be time-consuming.
+            I started building Resume Optimiser to make that process a little
+            easier. Compare your resume with a job description, understand
+            which skills align and identify areas you could improve before
+            applying.
           </p>
         </section>
 
-        <section className="input-grid">
-          <div className="panel">
-            <h2>01. Upload your resume</h2>
-            <p className="panel-description">
-              Upload your resume in PDF format.
+        {/* Resume comparison form */}
+        <section className="review-form">
+
+          <div className="form-introduction">
+            <h2>Let's get started.</h2>
+
+            <p>
+              Upload your current resume and share the job description
+              you're interested in. I'll compare the two and put together
+              a breakdown of how your experience aligns with the role.
             </p>
+          </div>
+
+          {/* Resume upload */}
+          <div className="form-section">
+            <div className="section-heading">
+              <span className="section-number">01</span>
+
+              <div>
+                <h2>Your resume</h2>
+                <p>Choose the PDF you'd like to review.</p>
+              </div>
+            </div>
 
             <label className="upload-area">
               <input
@@ -87,21 +116,35 @@ function App() {
                   setError('')
                 }}
               />
-              <span className="upload-icon">↑</span>
-              <strong>
-                {file ? file.name : 'Choose your resume'}
-              </strong>
-              <span>
-                {file ? 'PDF selected' : 'Click here to browse PDF files'}
+
+              <span className="upload-symbol">↑</span>
+
+              <span className="upload-content">
+                <strong>
+                  {file ? file.name : 'Choose a file'}
+                </strong>
+
+                <span>
+                  {file
+                    ? 'Your PDF is ready to review.'
+                    : 'Select a PDF from your computer.'}
+                </span>
               </span>
+
+              <span className="browse-label">Browse</span>
             </label>
           </div>
 
-          <div className="panel">
-            <h2>02. Add job description</h2>
-            <p className="panel-description">
-              Paste the job requirements below.
-            </p>
+          {/* Job description */}
+          <div className="form-section job-section">
+            <div className="section-heading">
+              <span className="section-number">02</span>
+
+              <div>
+                <h2>The job description</h2>
+                <p>Paste the description of the position you're applying for.</p>
+              </div>
+            </div>
 
             <textarea
               value={jobDescription}
@@ -110,99 +153,208 @@ function App() {
                 setResult(null)
                 setError('')
               }}
-              placeholder={'Software Engineer Intern\n\nRequired skills:\nPython, Java, SQL, Docker, Git\n\nPreferred skills:\nReact, AWS'}
+              placeholder="Paste the job description here..."
             />
           </div>
+
+          {error && (
+            <div className="error-message">
+              {error}
+            </div>
+          )}
+
+          <div className="form-actions">
+            <button
+              className="analyse-button"
+              onClick={analyseResume}
+              disabled={loading}
+            >
+              {loading ? 'Comparing your resume...' : 'Compare my resume'}
+              {!loading && <span>→</span>}
+            </button>
+
+            <p>
+              The comparison is based on the resume and job description you provide.
+            </p>
+          </div>
+
         </section>
 
-        <button
-          className="analyse-button"
-          onClick={analyseResume}
-          disabled={loading}
-        >
-          {loading ? 'Analysing your resume...' : 'Analyse my resume →'}
-        </button>
-
-        {error && <div className="error-message">{error}</div>}
-
+        {/* Analysis results */}
         {result && (
           <section className="results">
-            <div className="results-heading">
-              <span className="eyebrow">YOUR RESULTS</span>
-              <h2>Resume analysis</h2>
-            </div>
 
-            <div className="score-card">
-              <div>
-                <p>Required skills match</p>
-                <strong>
-                  {Math.round(result.skillAnalysis.score)}%
-                </strong>
-              </div>
+            <div className="results-intro">
+              <p className="eyebrow">YOUR RESULTS</p>
+
+              <h2>Your resume comparison</h2>
+
               <p>
-                Based on the required skills detected in the job description.
+                Here's a breakdown of how the skills in your resume
+                compare with the requirements of the role.
               </p>
             </div>
 
-            <div className="result-grid">
-              <div className="result-card">
-                <h3>Matched required skills</h3>
-                {result.skillAnalysis.required.matched_skills.map(skill => (
-                  <span className="skill matched" key={skill}>
-                    ✓ {skill}
-                  </span>
-                ))}
+            {/* Match score */}
+            <div className="score-section">
+              <div className="score-number">
+                <strong>
+                  {Math.round(result.skillAnalysis.score)}%
+                </strong>
+
+                <span>Match with required skills</span>
               </div>
 
-              <div className="result-card">
-                <h3>Missing required skills</h3>
-                {result.skillAnalysis.required.missing_skills.map(skill => (
-                  <span className="skill missing" key={skill}>
-                    + {skill}
-                  </span>
-                ))}
-              </div>
+              <div className="score-explanation">
+                <h3>Understanding your results</h3>
 
-              <div className="result-card">
-                <h3>Preferred skills</h3>
-                {result.skillAnalysis.preferred.matched_skills.map(skill => (
-                  <span className="skill matched" key={skill}>
-                    ✓ {skill}
-                  </span>
-                ))}
-                {result.skillAnalysis.preferred.missing_skills.map(skill => (
-                  <span className="skill missing" key={skill}>
-                    + {skill}
-                  </span>
-                ))}
-              </div>
-
-              <div className="result-card">
-                <h3>Detected technologies</h3>
-                {result.detectedTechnologies.map(tech => (
-                  <span className="skill technology" key={tech}>
-                    {tech}
-                  </span>
-                ))}
+                <p>
+                  This percentage represents the required skills identified
+                  in both your resume and the job description. It is intended
+                  as a guide to help you review your application, rather than
+                  a measure of your overall suitability for the role.
+                </p>
               </div>
             </div>
 
-            <div className="result-card gaps-card">
-              <h3>Skill gaps to work on</h3>
+            <div className="results-columns">
+
+              <div className="result-section">
+                <h3>Skills found in your resume</h3>
+
+                <p className="result-description">
+                  Required skills identified in your resume.
+                </p>
+
+                {result.skillAnalysis.required.matched_skills.length === 0
+                  ? <p className="empty-result">No matching required skills were identified.</p>
+                  : result.skillAnalysis.required.matched_skills.map(skill => (
+                      <span className="skill matched" key={skill}>
+                        {skill}
+                      </span>
+                    ))
+                }
+              </div>
+
+              <div className="result-section">
+                <h3>Skills not yet identified</h3>
+
+                <p className="result-description">
+                  Required skills that weren't found in your resume.
+                </p>
+
+                {result.skillAnalysis.required.missing_skills.length === 0
+                  ? <p className="empty-result">All identified required skills were found.</p>
+                  : result.skillAnalysis.required.missing_skills.map(skill => (
+                      <span className="skill missing" key={skill}>
+                        {skill}
+                      </span>
+                    ))
+                }
+              </div>
+
+              <div className="result-section">
+                <h3>Additional skills in the job description</h3>
+
+                <p className="result-description">
+                  Preferred skills mentioned by the employer.
+                </p>
+
+                {result.skillAnalysis.preferred.matched_skills.length === 0 &&
+                 result.skillAnalysis.preferred.missing_skills.length === 0
+                  ? <p className="empty-result">No preferred skills were identified.</p>
+                  : <>
+                      {result.skillAnalysis.preferred.matched_skills.map(skill => (
+                        <span className="skill matched" key={skill}>
+                          {skill}
+                        </span>
+                      ))}
+
+                      {result.skillAnalysis.preferred.missing_skills.map(skill => (
+                        <span className="skill missing" key={skill}>
+                          {skill}
+                        </span>
+                      ))}
+                    </>
+                }
+              </div>
+
+              <div className="result-section">
+                <h3>Technologies identified</h3>
+
+                <p className="result-description">
+                  Technologies recognised in your resume.
+                </p>
+
+                {result.detectedTechnologies.length === 0
+                  ? <p className="empty-result">No technologies were identified.</p>
+                  : result.detectedTechnologies.map(tech => (
+                      <span className="skill technology" key={tech}>
+                        {tech}
+                      </span>
+                    ))
+                }
+              </div>
+
+            </div>
+
+            {/* Areas for improvement */}
+            <div className="gaps-section">
+              <h3>Areas you could work on</h3>
+
               {result.gaps.length === 0
-                ? <p>No skill gaps detected!</p>
+                ? <p>No specific skill gaps were identified in this comparison.</p>
                 : result.gaps.map((gap, index) => (
                     <p key={index}>{gap.message}</p>
                   ))
               }
             </div>
+
+            <p className="results-note">
+              This comparison is a starting point. If you have experience
+              with a skill that wasn't recognised, consider whether it
+              could be made clearer in your resume. Only include skills
+              that genuinely reflect your experience.
+            </p>
+
           </section>
         )}
+
+        {/* About the project */}
+        <section className="about-project">
+          <p className="eyebrow">WHY I STARTED THIS PROJECT</p>
+
+          <h2>A little about Resume Optimiser</h2>
+
+          <p>
+            Finding a job is already challenging. Tailoring your resume
+            for every application can make the process even more
+            time-consuming, something I've experienced myself as a
+            university student and job seeker.
+          </p>
+
+          <p>
+            I started building Resume Optimiser to make that process
+            a little easier. The idea is to help job seekers understand
+            how well their resume aligns with a particular job
+            description, identify skills they might be missing and
+            see where they could improve before applying.
+          </p>
+
+          <p>
+            This project is currently a work in progress, with a focus
+            on building the core resume analysis functionality first.
+          </p>
+        </section>
+
       </main>
 
+      {/* Footer */}
       <footer>
-        Resume Optimiser · Built with React and FastAPI
+        <span>resume optimiser.</span>
+        <span>Built as an independent software project.</span>
       </footer>
+
     </div>
   )
 }
