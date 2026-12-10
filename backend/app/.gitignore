@@ -14,4 +14,5 @@ __pycache__/
 # Node (frontend later)
 node_modules/
 
+backend/temp_*.pdf
 

@@ -1,13 +1,19 @@
-from fastapi import FastAPI, UploadFile, File, Form
-from fastapi.middleware.cors import CORSMiddleware
+
+from fastapi import FastAPI, UploadFile, File, Form 
+from fastapi.middleware.cors import CORSMiddleware 
 import shutil
+from fastapi import HTTPException
+
 
 from app.services.pdfManager import extract_text_from_pdf
+from app.services.docManager import extract_text_from_docx
 from app.parsers.resumeParser import parse_resume_text
 from app.parsers.jobParser import parse_job_description
 from app.services.analysisEngine import analyze_resume
 
-app = FastAPI()
+
+app = FastAPI() 
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -18,8 +24,8 @@ app.add_middleware(
 )
 
 
-@app.get("/") # health check to see if it is running
-def home():
+@app.get("/") 
+def home(): 
     return {
         "message": "Resume Optimizer API is running!"
     }
@@ -27,61 +33,58 @@ def home():
 
 @app.post("/resume/upload")
 async def upload_resume(file: UploadFile = File(...)):
+    # ... means file is required
     
-    # saves uploaded PDF
     temp_file = f"temp_{file.filename}"
 
+   
     with open(temp_file, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-     # reads pdf into plain text
-    text = extract_text_from_pdf(temp_file)
-     
-    # parses text into Resume object
-    resume = parse_resume_text(text)
+    if file.filename.endswith(".pdf"):
+        text = extract_text_from_pdf(temp_file)
+    elif file.filename.endswith(".docx"):
+        text = extract_text_from_docx(temp_file)
+    else:
+        raise HTTPException(status_code=400, detail="Unsupported file type")
 
-   # returns as JSON
+    resume = parse_resume_text(text)
+  
     return resume
 
+  
 @app.post("/resume/analyze")
+
 async def analyze_uploaded_resume(
     file: UploadFile = File(...),
-    job_description: str = Form(...)
+    job_description: str = Form(...) 
 ):
 
-    # Save uploaded resume temporarily
+    if not job_description.strip():
+            raise HTTPException(status_code=400, detail="Job description is empty.")
+    
+  
     temp_file = f"temp_{file.filename}"
 
+  
     with open(temp_file, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    # Extract resume text
-    resume_text = extract_text_from_pdf(temp_file)
+   
+    if file.filename.endswith(".pdf"):
+        resume_text = extract_text_from_pdf(temp_file)
+    elif file.filename.endswith(".docx"):
+        resume_text = extract_text_from_docx(temp_file)
+    else:
+        raise HTTPException(status_code=400, detail="Unsupported file type")
 
-    # Parse resume
     resume = parse_resume_text(resume_text)
 
-    # Parse job description
-    job = parse_job_description(job_description)
 
-    # Analyse resume against job
+    job = parse_job_description(job_description)
+    
+    
     result = analyze_resume(resume, job)
 
     return result
 
-# Uvicorn = web server
-# uvicorn app.main:app --reload
-#
-# User uploads a PDF
-# ↓
-# FastAPI receives the UploadFile
-# ↓
-# Save PDF temporarily
-# ↓
-# pdfService extracts the text
-# ↓
-# resumeParser converts the text into a Resume object
-# ↓
-# FastAPI converts the Resume object into JSON
-# ↓
-# JSON is returned to the frontend

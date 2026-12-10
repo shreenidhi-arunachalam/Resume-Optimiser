@@ -41,7 +41,7 @@ function App() {
       setResult(data)
     } catch (err) {
       setError(
-        typeof err.message === 'string'
+        err instanceof Error && typeof err.message === 'string'
           ? err.message
           : 'Could not connect to the backend. Please check that it is running.'
       )
@@ -52,8 +52,6 @@ function App() {
 
   return (
     <div className="app">
-
-      {/* Navigation */}
       <header className="navbar">
         <a className="brand" href="/">
           Resume Optimiser<span></span>
@@ -64,8 +62,6 @@ function App() {
       </header>
 
       <main className="container">
-
-        {/* Introduction */}
         <section className="hero">
           <p className="eyebrow">MAKING JOB APPLICATIONS A LITTLE EASIER</p>
 
@@ -82,9 +78,7 @@ function App() {
           </p>
         </section>
 
-        {/* Resume comparison form */}
         <section className="review-form">
-
           <div className="form-introduction">
             <h2>Let's get started.</h2>
 
@@ -95,7 +89,6 @@ function App() {
             </p>
           </div>
 
-          {/* Resume upload */}
           <div className="form-section">
             <div className="section-heading">
               <span className="section-number">01</span>
@@ -135,7 +128,6 @@ function App() {
             </label>
           </div>
 
-          {/* Job description */}
           <div className="form-section job-section">
             <div className="section-heading">
               <span className="section-number">02</span>
@@ -170,6 +162,7 @@ function App() {
               disabled={loading}
             >
               {loading ? 'Comparing your resume...' : 'Compare my resume'}
+
               {!loading && <span>→</span>}
             </button>
 
@@ -177,10 +170,8 @@ function App() {
               The comparison is based on the resume and job description you provide.
             </p>
           </div>
-
         </section>
 
-        {/* Analysis results */}
         {result && (
           <section className="results">
 
@@ -195,7 +186,6 @@ function App() {
               </p>
             </div>
 
-            {/* Match score */}
             <div className="score-section">
               <div className="score-number">
                 <strong>
@@ -298,7 +288,6 @@ function App() {
 
             </div>
 
-            {/* Areas for improvement */}
             <div className="gaps-section">
               <h3>Areas you could work on</h3>
 
@@ -320,7 +309,6 @@ function App() {
           </section>
         )}
 
-        {/* About the project */}
         <section className="about-project">
           <p className="eyebrow">WHY I STARTED THIS PROJECT</p>
 
@@ -349,7 +337,6 @@ function App() {
 
       </main>
 
-      {/* Footer */}
       <footer>
         <span>resume optimiser.</span>
         <span>Built as an independent software project.</span>

@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -6,7 +7,7 @@ body {
   margin: 0;
   background: #f5f3ed;
   color: #34352f;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
   font-size: 14px;
 }
 
@@ -34,7 +35,7 @@ input {
 
 .brand {
   color: #34352f;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 23px;
   text-decoration: none;
   letter-spacing: -0.6px;
@@ -48,7 +49,6 @@ input {
   color: #85847b;
   font-size: 12px;
 }
-
 
 .container {
   width: min(100% - 48px, 790px);
@@ -74,7 +74,7 @@ input {
   max-width: 650px;
   margin: 0 0 20px;
   color: #34352f;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: clamp(36px, 5vw, 49px);
   font-weight: 400;
   line-height: 1.17;
@@ -88,7 +88,6 @@ input {
   font-size: 15px;
   line-height: 1.85;
 }
-
 
 .review-form {
   border-top: 1px solid #dcd9cf;
@@ -109,14 +108,14 @@ input {
 .section-number {
   padding-top: 3px;
   color: #87907b;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 15px;
 }
 
 .section-heading h2 {
   margin: 0 0 7px;
   color: #34352f;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 23px;
   font-weight: 400;
 }
@@ -261,7 +260,6 @@ input {
   line-height: 1.6;
 }
 
-
 .results {
   margin-top: 85px;
   padding-top: 45px;
@@ -279,7 +277,7 @@ input {
 
 .results-intro h2 {
   margin: 0 0 12px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 35px;
   font-weight: 400;
   line-height: 1.2;
@@ -310,7 +308,7 @@ input {
 
 .score-number strong {
   color: #65715a;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 48px;
   font-weight: 400;
 }
@@ -322,7 +320,7 @@ input {
 
 .score-explanation h3 {
   margin: 0 0 8px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 19px;
   font-weight: 400;
 }
@@ -349,7 +347,7 @@ input {
 .gaps-section h3 {
   margin: 0 0 8px;
   color: #383a32;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 20px;
   font-weight: 400;
 }
@@ -424,10 +422,9 @@ footer {
 
 footer span:first-child {
   color: #52564b;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 14px;
 }
-
 
 @media (max-width: 650px) {
   .navbar {
@@ -479,7 +476,7 @@ footer span:first-child {
 .form-introduction h2 {
   margin: 0 0 10px;
   color: #34352f;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 25px;
   font-weight: 400;
 }
@@ -506,7 +503,7 @@ footer span:first-child {
 .about-project h2 {
   margin: 0 0 19px;
   color: #34352f;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: 30px;
   font-weight: 400;
 }
