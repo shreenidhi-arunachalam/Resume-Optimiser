@@ -7,6 +7,7 @@ function App() {
   const [jobDescription, setJobDescription] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [downloading, setDownloading] = useState(false)
   const [error, setError] = useState('')
 
   async function analyseResume() {
@@ -39,14 +40,72 @@ function App() {
       }
 
       setResult(data)
+
     } catch (err) {
       setError(
         err instanceof Error && typeof err.message === 'string'
           ? err.message
           : 'Could not connect to the backend. Please check that it is running.'
       )
+
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function downloadTailoredResume() {
+    if (!file || !jobDescription.trim()) {
+      setError('Please upload your resume and paste the job description first.')
+      return
+    }
+
+    setDownloading(true)
+    setError('')
+
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('job_description', jobDescription)
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8000/resume/rewrite',
+        {
+          method: 'POST',
+          body: formData
+        }
+      )
+
+      if (!response.ok) {
+        const data = await response.json()
+        throw new Error(data.detail || 'Could not generate your resume.')
+      }
+
+      // Receive the generated Word document
+      const blob = await response.blob()
+
+      // Create a temporary download link
+      const downloadUrl = window.URL.createObjectURL(blob)
+
+      const link = document.createElement('a')
+      link.href = downloadUrl
+      link.download = 'tailored_resume.docx'
+
+      document.body.appendChild(link)
+      link.click()
+
+      // Clean up the temporary link
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(downloadUrl)
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong while generating your resume.'
+      )
+
+    } finally {
+      setDownloading(false)
     }
   }
 
@@ -95,14 +154,14 @@ function App() {
 
               <div>
                 <h2>Your resume</h2>
-                <p>Choose the PDF you'd like to review.</p>
+                <p>Choose the PDF or Word document you'd like to review.</p>
               </div>
             </div>
 
             <label className="upload-area">
               <input
                 type="file"
-                accept=".pdf,application/pdf"
+                accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 onChange={(e) => {
                   setFile(e.target.files[0] || null)
                   setResult(null)
@@ -119,8 +178,8 @@ function App() {
 
                 <span>
                   {file
-                    ? 'Your PDF is ready to review.'
-                    : 'Select a PDF from your computer.'}
+                    ? 'Your resume is ready to review.'
+                    : 'Select a PDF or Word document from your computer.'}
                 </span>
               </span>
 
@@ -159,7 +218,7 @@ function App() {
             <button
               className="analyse-button"
               onClick={analyseResume}
-              disabled={loading}
+              disabled={loading || downloading}
             >
               {loading ? 'Comparing your resume...' : 'Compare my resume'}
 
@@ -305,6 +364,27 @@ function App() {
               could be made clearer in your resume. Only include skills
               that genuinely reflect your experience.
             </p>
+
+            <div className="download-section">
+              <h3>Ready to take the next step?</h3>
+
+              <p>
+                Generate a tailored version of your resume,
+                with relevant skills prioritised for the role.
+              </p>
+
+              <button
+                className="analyse-button"
+                onClick={downloadTailoredResume}
+                disabled={downloading || loading}
+              >
+                {downloading
+                  ? 'Preparing your resume...'
+                  : 'Download tailored resume'}
+
+                {!downloading && <span>↓</span>}
+              </button>
+            </div>
 
           </section>
         )}

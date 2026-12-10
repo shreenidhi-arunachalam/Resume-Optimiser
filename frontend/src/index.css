@@ -109,3 +109,24 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.download-section {
+  margin-top: 30px;
+  padding: 28px 0;
+  border-top: 1px solid #dcd9cf;
+}
+
+.download-section h3 {
+  margin: 0 0 9px;
+  color: #383a32;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.download-section p {
+  margin: 0 0 20px;
+  color: #77766e;
+  font-size: 13px;
+  line-height: 1.8;
+}
